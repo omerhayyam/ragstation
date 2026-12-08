@@ -6,9 +6,10 @@ Before 1.0, a release may change the API or settings in ways that need action; i
 
 ## Unreleased
 
-EPUB e-books.
+EPUB e-books, and upload progress in the panel.
 
 - **New format: EPUB.** An `.epub` e-book is indexed chapter by chapter: each chapter of the book's spine becomes one Markdown text, so a passage carries its `section` (the headings above it) like in a DOCX or HTML file. E-books without readable text (scanned or DRM-protected) give the usual `FILE_HAS_NO_TEXT` warning, and a broken file fails that file only, as with the other formats.
+- **Upload progress.** The Documents tab shows an upload as it happens: one bar for the whole upload (files, bytes, percentage) and one bar per file. Files are sent in batches of up to 20 per request, so a batch uses one action token and writes one audit row while each file's progress is derived from the request's byte offsets; a file over the size limit is marked without being sent, and a file the server refuses (unsupported type, too large) is marked on its bar without stopping the others; the panel reports what happened until the next upload starts.
 
 ## 0.10.1 (2026-12-06)
 
